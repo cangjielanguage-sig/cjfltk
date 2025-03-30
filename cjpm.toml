@@ -1,0 +1,16 @@
+[dependencies]
+
+[package]
+  cjc-version = "0.59.6"
+  compile-option = ""
+  description = "nothing here"
+  link-option = "-L./build -L./build/fltk/lib -copy-dt-needed-entries -l cfltk -l fltk -lfltk_gl -lX11 -lxcb -lfontconfig -lXft -lXrender -lXcursor -lfltk_images -lfltk_gl -ljpeg -lz -lXinerama -lGL -lGLU"
+  name = "cjfltk"
+  output-type = "static"
+  override-compile-option = ""
+  src-dir = ""
+  target-dir = ""
+  version = "1.0.0"
+
+[package.package-configuration."cjfltk.example"]
+  output-type = "executable"

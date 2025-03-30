@@ -1,0 +1,22 @@
+{
+    "terminal.integrated.env.linux": {
+        "CANGJIE_HOME": "/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b",
+        "CANGJIE_PATH": "/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b/bin:/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b/tools/bin:/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b/debugger/bin:",
+        "CANGJIE_LD_LIBRARY_PATH": "/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b/runtime/lib/linux_x86_64_llvm:/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b/tools/lib:",
+        "LD_LIBRARY_PATH": "${config:terminal.integrated.env.linux.CANGJIE_LD_LIBRARY_PATH}:${env:LD_LIBRARY_PATH}",
+        "PATH": "${config:terminal.integrated.env.linux.CANGJIE_PATH}:${env:PATH}"
+    },
+    "editor.gotoLocation.alternativeDeclarationCommand": "editor.action.revealDefinition",
+    "editor.gotoLocation.alternativeDefinitionCommand": "editor.action.revealDefinition",
+    "editor.gotoLocation.alternativeTypeDefinitionCommand": "editor.action.revealDefinition",
+    "editor.selectionHighlight": false,
+    "files.autoSave": "onFocusChange",
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "editor.quickSuggestions": {
+        "other": "on",
+        "comments": "off",
+        "strings": "on"
+    },
+    "CangjieSdkPath.CJNativeBackend": "/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b",
+    "cmake.sourceDirectory": "/home/yms/cjfltk/cfltk"
+}
