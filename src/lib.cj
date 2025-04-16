@@ -8,20 +8,21 @@ import std.env.getStdOut
 protected let log = logger.SimpleLogger(getStdOut())
 
 
-public func initAll() {
-    unsafe {
-        c.Fl_init_all_cjbindwrapper()
-    }
-}
 
-public func run() {
-    unsafe {
-        c.Fl_run_cjbindwrapper()
+public class Fl {
+    public static func initAll() {
+        unsafe {
+            c.Fl_init_all_cjbindwrapper()
+        }
     }
-}
-
-public func lock() {
-    unsafe {
-        c.Fl_lock_cjbindwrapper()
+    public static func run() {
+        unsafe {
+            c.Fl_run_cjbindwrapper()
+        }
+    }
+    public static func lock() {
+        unsafe {
+            c.Fl_lock_cjbindwrapper()
+        }
     }
 }

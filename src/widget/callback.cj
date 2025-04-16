@@ -25,7 +25,7 @@ protected func Fl_cb(w: CPointer<ffi.Fl_Widget>, data: CPointer<Unit>): Unit {
 
 public class Callback{
     public static func setCallback(p:UIntNative,c:(Widget) -> Unit){
-        callbacks[p] = c
+        // callbacks[p] = c
     }
 
     // public static func removeCallback(p:UIntNative){
@@ -33,71 +33,76 @@ public class Callback{
     // }
 
     public static func getCFuncCallback(){
-        Fl_cb
+        // Fl_cb
     }
 }
 
 
-public enum Event {
-    | Unknown
+// public enum Event {
+//     | Unknown
 
-    | None
-    /** A mouse button has gone down with the mouse pointing at this widget. */
-    | Push
-    | Released
-    | Enter
-    | Leave
-    | Drag
-    | Focus
-    | Unfocus
-    | KeyDown
-    | KeyUp
-    | Close
-    | Move
-    | Shortcut
-    | Deactivate
-    | Activate
-    | Hide
-    | Show
-    | Paste
-    | SelectionClear
-    | MouseWheel
-    | DndEnter
-    | DndLeave
-    | DndRelease
-    | ScreenConfigChanged
-    | Fullscreen
-    | ZoomGesture
-    | ZoomEvent
-    | Resize
+//     | None
+//     /** A mouse button has gone down with the mouse pointing at this widget. */
+//     | Push
+//     | Released
+//     | Enter
+//     | Leave
+//     | Drag
+//     | Focus
+//     | Unfocus
+//     | KeyDown
+//     | KeyUp
+//     | Close
+//     | Move
+//     | Shortcut
+//     | Deactivate
+//     | Activate
+//     | Hide
+//     | Show
+//     | Paste
+//     | SelectionClear
+//     | MouseWheel
+//     | DndEnter
+//     | DndLeave
+//     | DndRelease
+//     | ScreenConfigChanged
+//     | Fullscreen
+//     | ZoomGesture
+//     | ZoomEvent
+//     | Resize
     
 
-    public static func fromValue(v: Int32):Event{
-        match (v) {
-            case 0 => None
-            case 1 => Push
-            case 2 => Released
-            case 3 => Enter
-            case 4 => Leave
-            case 5 => Drag
-            case 6 => Focus
-            case 7 => Unfocus
-            case 8 => KeyDown
-            case 9 => KeyUp
-            case 10 => Close
-            case 11 => Move
-            case 12 => Shortcut
-            case 13 => Deactivate
-            case 14 => Activate
-            // TODO
-            case _ => log.error("Unknown event: ${v}")
-                Unknown
-        }
-    }
+//     public static func fromValue(v: Int32):Event{
+//         match (v) {
+//             case 0 => None
+//             case 1 => Push
+//             case 2 => Released
+//             case 3 => Enter
+//             case 4 => Leave
+//             case 5 => Drag
+//             case 6 => Focus
+//             case 7 => Unfocus
+//             case 8 => KeyDown
+//             case 9 => KeyUp
+//             case 10 => Close
+//             case 11 => Move
+//             case 12 => Shortcut
+//             case 13 => Deactivate
+//             case 14 => Activate
+//             // TODO
+//             case _ => log.error("Unknown event: ${v}")
+//                 Unknown
+//         }
+//     }
+// }
+
+public interface CEnum<T>{
+    operator func |(p:T):Array<T>
+    prop value: IntNative
 }
 
 
-public enum When {
+public enum CallWhen <: CEnum<CallWhen>{
     /** 从不调用此回调 */
     | NEVER
     /** 在组件值改变时调用 */
@@ -110,7 +115,7 @@ public enum When {
     | ENTER_KEY_CHANGED
     | CLOSED
 
-    public operator func |(p: When) {
+    public operator func |(p: CallWhen) {
         [this, p]
     }
 
@@ -131,9 +136,9 @@ public enum When {
     }
 }
 
-extend Array<When> {
-    public operator func |(p: When) {
-        Array<When>(size + 1) {
+extend Array<CallWhen> <: CEnum<CallWhen>{
+    public operator func |(p: CallWhen) {
+        Array<CallWhen>(size + 1) {
             i => if (i <= size - 1) {
                 unsafe { getUnchecked(i) }
             } else {

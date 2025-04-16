@@ -114,7 +114,7 @@ public open class Widget {
         unsafe{
             // ffi.Fl_Widget_set_callback_cjbindwrapper(asWidgetPtr(),Callback.getCFuncCallback(),CPointer<Unit>())
         }
-        Callback.setCallback(asWidgetPtr().toUIntNative(),c)
+        // Callback.setCallback(asWidgetPtr().toUIntNative(),c)
     }
 
     public prop tracker:WidgetTracker{
