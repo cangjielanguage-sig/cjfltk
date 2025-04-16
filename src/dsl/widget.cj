@@ -1,7 +1,7 @@
 package cjfltk.dsl
 
 import cjfltk.widget.*
-import cjfltk.window.*
+import cjfltk.window.Window
 
 // extend Group{
 //     public func content(content!: ()->Unit = {=>}){

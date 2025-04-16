@@ -39,11 +39,11 @@ public class Window <: Group{
     }
 }
 
-// public func window(x: Int, y: Int, width: Int, height: Int, title: String, content!: () -> Unit = {=>}) {
-//     let b = Window.new(x, y, width, height, title)
+public func window(x: Int, y: Int, width: Int, height: Int, title: String, content!: () -> Unit = {=>}) {
+    let b = Window.new(x, y, width, height, title)
 
-//     content()
+    content()
 
-//     b.end()
-//     b
-// }
+    b.end()
+    b
+}
