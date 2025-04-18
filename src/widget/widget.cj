@@ -1,7 +1,9 @@
 package cjfltk.widget
 
+
 import cjfltk.c as ffi
 import std.core.LibC
+
 
 public open class Widget {
     private let ptr: CPointer<Unit>
@@ -161,5 +163,30 @@ public class WidgetTracker{
                 case a => false
             }
         }
+    }
+}
+
+public interface CPtrToObj<T>{
+    prop asObj:T
+}
+
+public interface FromCPtr<T,R> where T <: CType{
+    static func from(ptr:CPointer<T>):R
+    static func from(ptr:() -> CPointer<T>):R{
+        from(ptr())
+    }
+}
+
+extend CPointer<ffi.Fl_Widget> <: CPtrToObj<Widget>{
+    public prop asObj:Widget{
+        get() {
+        Widget(this)
+        }
+    }
+}
+
+extend Widget <: FromCPtr<ffi.Fl_Widget, Widget>{
+    public static func from(ptr:CPointer<ffi.Fl_Widget>){
+        Widget(ptr)
     }
 }

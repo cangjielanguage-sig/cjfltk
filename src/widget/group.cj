@@ -110,3 +110,17 @@ extend Widget{
         }
     }
 }
+
+// extend CPointer<c.Fl_Group> <: CPtrToObj<Group>{
+//     public func asObj():Group{
+//         // get() {
+//             Group(this)
+//         // }
+//     }
+// }
+
+extend Group <: FromCPtr<c.Fl_Group, Group>{
+    public static func from(ptr:CPointer<c.Fl_Group>){
+        Group(ptr)
+    }
+}
