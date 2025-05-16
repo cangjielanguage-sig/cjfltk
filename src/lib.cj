@@ -1,13 +1,13 @@
 package cjfltk
 
 import cjfltk.c as ffi
-import logger
+// import logger
 import std.env.getStdOut
 import cjfltk.widget.{Widget, CPtrToObj, Event, Mouse}
 import std.core.LibC
 
 // @When[debug]
-protected let log = logger.SimpleLogger(getStdOut())
+// protected let log = logger.SimpleLogger(getStdOut())
 
 public enum Scheme <: ToString {
     | None
@@ -203,7 +203,7 @@ public class Fl {
 
     public static func setScheme(s:Scheme){
         unsafe{
-            let result:Int32
+            var result:Int32 = 0
             try(s = LibC.mallocCString(s.toString()).asResource()){
                 result = ffi.Fl_set_scheme_cjbindwrapper(s.value)
             }
@@ -214,6 +214,18 @@ public class Fl {
                 }
                 case _ => true
             }
+        }
+    }
+
+    public static func wait(){
+        unsafe{
+            ffi.Fl_wait_cjbindwrapper() as Int
+        }.getOrThrow()
+    }
+
+    public static func wait(i:Float64){
+        unsafe{
+            ffi.Fl_wait_for_cjbindwrapper(i)
         }
     }
 }

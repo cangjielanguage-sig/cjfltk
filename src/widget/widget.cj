@@ -114,9 +114,9 @@ public open class Widget {
 
     public func setCallback(c:(Widget) -> Unit){
         unsafe{
-            // ffi.Fl_Widget_set_callback_cjbindwrapper(asWidgetPtr(),Callback.getCFuncCallback(),CPointer<Unit>())
+            ffi.Fl_Widget_set_callback_cjbindwrapper(asWidgetPtr(),Fl_cb,CPointer<Unit>())
         }
-        // Callback.setCallback(asWidgetPtr().toUIntNative(),c)
+        Callback.setCallback(asWidgetPtr().toUIntNative(),c)
     }
 
     public prop tracker:WidgetTracker{

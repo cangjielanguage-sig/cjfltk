@@ -13,12 +13,14 @@ main() {
     //     Fl_init_all()
     // }
     Fl.initAll()
-    Fl.lock()
-
+    Fl.disableWayland()
+    // Fl.lock()
+    Fl.setScheme(Scheme.Plastic)
+    
     let w = window(100, 100, 400, 300, "example") {
         button(160, 210, 100, 100, "click me")
             .setCallback{
-                b => println(1)
+                b:Button => println(1)
             }
     }
     // let w = window(100, 100, 400, 300, "example") {

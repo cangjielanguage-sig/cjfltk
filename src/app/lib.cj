@@ -1,5 +1,11 @@
 package cjfltk.app
 
-class App{
-    
+import cjfltk.*
+
+public class App{
+    public func run(){
+        while(true){
+
+        }
+    }
 }

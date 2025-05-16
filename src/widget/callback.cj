@@ -3,6 +3,7 @@ package cjfltk.widget
 import cjfltk.c as ffi
 import std.core
 import std.collection.HashMap
+// import log
 // import cjfltk.log
 
 // public type Callback = (Widget) -> Unit
@@ -10,22 +11,22 @@ import std.collection.HashMap
 var callbacks = HashMap<UIntNative, (Widget) -> Unit>()
 
 @C
-protected func Fl_cb(w: CPointer<ffi.Fl_Widget>, data: CPointer<Unit>): Unit {
-    // let event = Event.fromValue(unsafe{ffi.Fl_event_cjbindwrapper()})
-    // let widget = Widget(w)
-    // if (!widget.tracker.exists){
-    //     return
-    // }
-    // match (callbacks.get(w.toUIntNative())) {
-    //     case Some(a) => try{a(widget)}catch(e:Exception){log.error("Throw error in callback func. message:\"${e.message}\".")}
-    //     case None => log.error("Lost callback func for widget: ${w.toUIntNative()}")
-    // }
-    let g = callbacks.get(w.toUIntNative())
+func Fl_cb(w: CPointer<ffi.Fl_Widget>, data: CPointer<Unit>): Unit {
+    // println(1)
+    let event = Event.fromValue(unsafe{ffi.Fl_event_cjbindwrapper()})
+    let widget = Widget(w)
+    if (!widget.tracker.exists){
+        return
+    }
+    match (callbacks.get(w.toUIntNative())) {
+        case Some(a) => try{a(widget)}catch(e:Exception){}
+        case None => 1 //log.getGlobalLogger().error("Lost callback func for widget: ${w.toUIntNative()}")
+    }
 }
 
 public class Callback{
     public static func setCallback(p:UIntNative,c:(Widget) -> Unit){
-        // callbacks[p] = c
+        callbacks[p] = c
     }
 
     // public static func removeCallback(p:UIntNative){
@@ -33,7 +34,8 @@ public class Callback{
     // }
 
     public static func getCFuncCallback(){
-        // Fl_cb
+        println(CPointer<Unit>(Fl_cb).toUIntNative())
+        Fl_cb
     }
 }
 
