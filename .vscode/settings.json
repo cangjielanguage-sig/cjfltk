@@ -1,8 +1,8 @@
 {
     "terminal.integrated.env.linux": {
-        "CANGJIE_HOME": "/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b",
-        "CANGJIE_PATH": "/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b/bin:/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b/tools/bin:/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b/debugger/bin:",
-        "CANGJIE_LD_LIBRARY_PATH": "/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b/runtime/lib/linux_x86_64_llvm:/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b/tools/lib:",
+        "CANGJIE_HOME": "/home/yms/.Yi/Cangjie/0.60.5-290bedda-c501-4c53-9375-8c97cf91b9f9",
+        "CANGJIE_PATH": "/home/yms/.Yi/Cangjie/0.60.5-290bedda-c501-4c53-9375-8c97cf91b9f9/bin:/home/yms/.Yi/Cangjie/0.60.5-290bedda-c501-4c53-9375-8c97cf91b9f9/tools/bin:/home/yms/.Yi/Cangjie/0.60.5-290bedda-c501-4c53-9375-8c97cf91b9f9/debugger/bin:/home/yms/.cjpm/bin",
+        "CANGJIE_LD_LIBRARY_PATH": "/home/yms/.Yi/Cangjie/0.60.5-290bedda-c501-4c53-9375-8c97cf91b9f9/runtime/lib/linux_x86_64_llvm:/home/yms/.Yi/Cangjie/0.60.5-290bedda-c501-4c53-9375-8c97cf91b9f9/tools/lib:",
         "LD_LIBRARY_PATH": "${config:terminal.integrated.env.linux.CANGJIE_LD_LIBRARY_PATH}:${env:LD_LIBRARY_PATH}",
         "PATH": "${config:terminal.integrated.env.linux.CANGJIE_PATH}:${env:PATH}"
     },
@@ -17,6 +17,6 @@
         "comments": "off",
         "strings": "on"
     },
-    "CangjieSdkPath.CJNativeBackend": "/home/yms/.Yi/Cangjie/0.59.6-f6c16934-75ec-4080-bf63-f409b6d6418b",
+    "CangjieSdkPath.CJNativeBackend": "/home/yms/.Yi/Cangjie/0.60.5-290bedda-c501-4c53-9375-8c97cf91b9f9",
     "cmake.sourceDirectory": "/home/yms/cjfltk/cfltk"
 }

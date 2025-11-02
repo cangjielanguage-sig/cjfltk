@@ -1,37 +1,31 @@
 package cjfltk.example
 
-import cjfltk.dsl.*
-import cjfltk.*
-import cjfltk.widget.*
-import cjfltk.c as ffi
-
-import std.collection.HashMap
-
+import std.convert
+import cjfltk.{Window, GroupExt, WidgetExt, WidgetBase, Input, Frame, InputExt, CallbackTrigger}
+import cjfltk.Fl
 
 main() {
-    // unsafe {
-    //     Fl_init_all()
-    // }
     Fl.initAll()
+    Fl.registerImages()
     Fl.lock()
 
-    let w = window(100, 100, 400, 300, "example") {
-        button(160, 210, 100, 100, "click me")
-            .setCallback{
-                b => println(1)
-            }
+    let w = Window.new(10, 10, 300, 100, "CJFltk Example")
+    let cInput = Input.new(80, 0, 100, 40, "Celsius")
+
+    let fInput = Input.new(80, 40, 100, 40, "Fahrenheit")
+    fInput.readOnly = true
+
+    cInput.setCallback {
+        i => match (Float64.tryParse(i.value)) {
+            case Some(c) => fInput.value = (c * (9.0 / 5.0) + 32.0).format("1.1")
+            case None => fInput.value = "Convert failed"
+        }
     }
-    // let w = window(100, 100, 400, 300, "example") {
-    //     let b = button(160, 210, 100, 100, "click me")
-    //     b.setCallback {
-    //         b => println(1)
-    //     }
-    // }
+    cInput.trigger = CallbackTrigger.Changed
+
+    w.end()
 
     w.show()
-    
-    // run()
-    return Fl.run()
 
-    // println("end")
+    Fl.run()
 }
