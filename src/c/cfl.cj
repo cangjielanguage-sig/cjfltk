@@ -36,12 +36,6 @@ public unsafe func Fl_ready_cjbindwrapper(): Int32 {
     return Fl_ready()
 }
 
-foreign func Fl_release(): Unit
-
-public unsafe func Fl_release_cjbindwrapper(): Unit {
-    return Fl_release()
-}
-
 foreign func Fl_reload_scheme(): Int32
 
 public unsafe func Fl_reload_scheme_cjbindwrapper(): Int32 {
@@ -406,18 +400,6 @@ foreign func Fl_add_handler(ev_handler: CFunc<(ev: Int32) -> Int32>): Unit
 
 public unsafe func Fl_add_handler_cjbindwrapper(ev_handler: CFunc<(ev: Int32) -> Int32>): Unit {
     return Fl_add_handler(ev_handler)
-}
-
-foreign func Fl_awake_msg(msg: CPointer<Unit>): Unit
-
-public unsafe func Fl_awake_msg_cjbindwrapper(msg: CPointer<Unit>): Unit {
-    return Fl_awake_msg(msg)
-}
-
-foreign func Fl_thread_msg(): CPointer<Unit>
-
-public unsafe func Fl_thread_msg_cjbindwrapper(): CPointer<Unit> {
-    return Fl_thread_msg()
 }
 
 foreign func Fl_wait(): Int32
@@ -995,8 +977,10 @@ public unsafe func Fl_set_box_color_cjbindwrapper(c: UInt32): Unit {
     return Fl_set_box_color(c)
 }
 
-foreign func Fl_add_system_handler(arg1: CFunc<(arg1: CPointer<Unit>, arg2: CPointer<Unit>) -> Int32>,
-    arg2: CPointer<Unit>): Unit
+foreign func Fl_add_system_handler(
+    arg1: CFunc<(arg1: CPointer<Unit>, arg2: CPointer<Unit>) -> Int32>,
+    arg2: CPointer<Unit>
+): Unit
 
 public unsafe func Fl_add_system_handler_cjbindwrapper(
     arg1: CFunc<(arg1: CPointer<Unit>, arg2: CPointer<Unit>) -> Int32>, arg2: CPointer<Unit>): Unit {
@@ -1018,8 +1002,10 @@ public unsafe func Fl_remove_system_handler_cjbindwrapper(
 
 foreign func Fl_add_clipboard_notify(cb: CFunc<(source: Int32, data: CPointer<Unit>) -> Unit>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_add_clipboard_notify_cjbindwrapper(cb: CFunc<(source: Int32, data: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_add_clipboard_notify_cjbindwrapper(
+    cb: CFunc<(source: Int32, data: CPointer<Unit>) -> Unit>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_add_clipboard_notify(cb, data)
 }
 
@@ -1432,13 +1418,17 @@ public unsafe func Fl_Window_draw_cjbindwrapper(self: CPointer<Fl_Window>, cb: c
     return Fl_Window_draw(self, cb, data)
 }
 
-foreign func Fl_Window_resize_callback(self: CPointer<Fl_Window>,
+foreign func Fl_Window_resize_callback(
+    self: CPointer<Fl_Window>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Window_resize_callback_cjbindwrapper(self: CPointer<Fl_Window>,
+public unsafe func Fl_Window_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Window>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Window_resize_callback(self, cb, data)
 }
 
@@ -2381,13 +2371,17 @@ public unsafe func Fl_Single_Window_draw_cjbindwrapper(self: CPointer<Fl_Single_
     return Fl_Single_Window_draw(self, cb, data)
 }
 
-foreign func Fl_Single_Window_resize_callback(self: CPointer<Fl_Single_Window>,
+foreign func Fl_Single_Window_resize_callback(
+    self: CPointer<Fl_Single_Window>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Single_Window_resize_callback_cjbindwrapper(self: CPointer<Fl_Single_Window>,
+public unsafe func Fl_Single_Window_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Single_Window>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Single_Window_resize_callback(self, cb, data)
 }
 
@@ -2747,8 +2741,10 @@ public unsafe func Fl_Single_Window_update_child_cjbindwrapper(self: CPointer<Fl
 
 foreign func Fl_Single_Window_draw_outside_label(self: CPointer<Fl_Single_Window>, w: CPointer<Fl_Widget>): Unit
 
-public unsafe func Fl_Single_Window_draw_outside_label_cjbindwrapper(self: CPointer<Fl_Single_Window>,
-    w: CPointer<Fl_Widget>): Unit {
+public unsafe func Fl_Single_Window_draw_outside_label_cjbindwrapper(
+    self: CPointer<Fl_Single_Window>,
+    w: CPointer<Fl_Widget>
+): Unit {
     return Fl_Single_Window_draw_outside_label(self, w)
 }
 
@@ -3293,13 +3289,17 @@ public unsafe func Fl_Double_Window_draw_cjbindwrapper(self: CPointer<Fl_Double_
     return Fl_Double_Window_draw(self, cb, data)
 }
 
-foreign func Fl_Double_Window_resize_callback(self: CPointer<Fl_Double_Window>,
+foreign func Fl_Double_Window_resize_callback(
+    self: CPointer<Fl_Double_Window>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Double_Window_resize_callback_cjbindwrapper(self: CPointer<Fl_Double_Window>,
+public unsafe func Fl_Double_Window_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Double_Window>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Double_Window_resize_callback(self, cb, data)
 }
 
@@ -3665,8 +3665,10 @@ public unsafe func Fl_Double_Window_update_child_cjbindwrapper(self: CPointer<Fl
 
 foreign func Fl_Double_Window_draw_outside_label(self: CPointer<Fl_Double_Window>, w: CPointer<Fl_Widget>): Unit
 
-public unsafe func Fl_Double_Window_draw_outside_label_cjbindwrapper(self: CPointer<Fl_Double_Window>,
-    w: CPointer<Fl_Widget>): Unit {
+public unsafe func Fl_Double_Window_draw_outside_label_cjbindwrapper(
+    self: CPointer<Fl_Double_Window>,
+    w: CPointer<Fl_Widget>
+): Unit {
     return Fl_Double_Window_draw_outside_label(self, w)
 }
 
@@ -4210,13 +4212,17 @@ public unsafe func Fl_Menu_Window_draw_cjbindwrapper(self: CPointer<Fl_Menu_Wind
     return Fl_Menu_Window_draw(self, cb, data)
 }
 
-foreign func Fl_Menu_Window_resize_callback(self: CPointer<Fl_Menu_Window>,
+foreign func Fl_Menu_Window_resize_callback(
+    self: CPointer<Fl_Menu_Window>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Menu_Window_resize_callback_cjbindwrapper(self: CPointer<Fl_Menu_Window>,
+public unsafe func Fl_Menu_Window_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Menu_Window>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Menu_Window_resize_callback(self, cb, data)
 }
 
@@ -4575,8 +4581,10 @@ public unsafe func Fl_Menu_Window_update_child_cjbindwrapper(self: CPointer<Fl_M
 
 foreign func Fl_Menu_Window_draw_outside_label(self: CPointer<Fl_Menu_Window>, w: CPointer<Fl_Widget>): Unit
 
-public unsafe func Fl_Menu_Window_draw_outside_label_cjbindwrapper(self: CPointer<Fl_Menu_Window>,
-    w: CPointer<Fl_Widget>): Unit {
+public unsafe func Fl_Menu_Window_draw_outside_label_cjbindwrapper(
+    self: CPointer<Fl_Menu_Window>,
+    w: CPointer<Fl_Widget>
+): Unit {
     return Fl_Menu_Window_draw_outside_label(self, w)
 }
 
@@ -5122,13 +5130,17 @@ public unsafe func Fl_Overlay_Window_draw_cjbindwrapper(self: CPointer<Fl_Overla
     return Fl_Overlay_Window_draw(self, cb, data)
 }
 
-foreign func Fl_Overlay_Window_resize_callback(self: CPointer<Fl_Overlay_Window>,
+foreign func Fl_Overlay_Window_resize_callback(
+    self: CPointer<Fl_Overlay_Window>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Overlay_Window_resize_callback_cjbindwrapper(self: CPointer<Fl_Overlay_Window>,
+public unsafe func Fl_Overlay_Window_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Overlay_Window>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Overlay_Window_resize_callback(self, cb, data)
 }
 
@@ -5260,8 +5272,10 @@ public unsafe func Fl_Overlay_Window_set_draw_data_cjbindwrapper(self: CPointer<
 
 foreign func Fl_Overlay_Window_set_handle_data(self: CPointer<Fl_Overlay_Window>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_Overlay_Window_set_handle_data_cjbindwrapper(self: CPointer<Fl_Overlay_Window>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_Overlay_Window_set_handle_data_cjbindwrapper(
+    self: CPointer<Fl_Overlay_Window>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_Overlay_Window_set_handle_data(self, data)
 }
 
@@ -5483,15 +5497,19 @@ public unsafe func Fl_Overlay_Window_draw_child_cjbindwrapper(self: CPointer<Fl_
 
 foreign func Fl_Overlay_Window_update_child(self: CPointer<Fl_Overlay_Window>, w: CPointer<Fl_Widget>): Unit
 
-public unsafe func Fl_Overlay_Window_update_child_cjbindwrapper(self: CPointer<Fl_Overlay_Window>,
-    w: CPointer<Fl_Widget>): Unit {
+public unsafe func Fl_Overlay_Window_update_child_cjbindwrapper(
+    self: CPointer<Fl_Overlay_Window>,
+    w: CPointer<Fl_Widget>
+): Unit {
     return Fl_Overlay_Window_update_child(self, w)
 }
 
 foreign func Fl_Overlay_Window_draw_outside_label(self: CPointer<Fl_Overlay_Window>, w: CPointer<Fl_Widget>): Unit
 
-public unsafe func Fl_Overlay_Window_draw_outside_label_cjbindwrapper(self: CPointer<Fl_Overlay_Window>,
-    w: CPointer<Fl_Widget>): Unit {
+public unsafe func Fl_Overlay_Window_draw_outside_label_cjbindwrapper(
+    self: CPointer<Fl_Overlay_Window>,
+    w: CPointer<Fl_Widget>
+): Unit {
     return Fl_Overlay_Window_draw_outside_label(self, w)
 }
 
@@ -8142,13 +8160,17 @@ public unsafe func Fl_Widget_draw_cjbindwrapper(self: CPointer<Fl_Widget>, cb: c
     return Fl_Widget_draw(self, cb, data)
 }
 
-foreign func Fl_Widget_resize_callback(self: CPointer<Fl_Widget>,
+foreign func Fl_Widget_resize_callback(
+    self: CPointer<Fl_Widget>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Widget_resize_callback_cjbindwrapper(self: CPointer<Fl_Widget>,
+public unsafe func Fl_Widget_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Widget>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Widget_resize_callback(self, cb, data)
 }
 
@@ -10635,13 +10657,17 @@ public unsafe func Fl_Group_draw_cjbindwrapper(self: CPointer<Fl_Group>, cb: cus
     return Fl_Group_draw(self, cb, data)
 }
 
-foreign func Fl_Group_resize_callback(self: CPointer<Fl_Group>,
+foreign func Fl_Group_resize_callback(
+    self: CPointer<Fl_Group>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Group_resize_callback_cjbindwrapper(self: CPointer<Fl_Group>,
+public unsafe func Fl_Group_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Group>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Group_resize_callback(self, cb, data)
 }
 
@@ -11282,13 +11308,17 @@ public unsafe func Fl_Pack_draw_cjbindwrapper(self: CPointer<Fl_Pack>, cb: custo
     return Fl_Pack_draw(self, cb, data)
 }
 
-foreign func Fl_Pack_resize_callback(self: CPointer<Fl_Pack>,
+foreign func Fl_Pack_resize_callback(
+    self: CPointer<Fl_Pack>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Pack_resize_callback_cjbindwrapper(self: CPointer<Fl_Pack>,
+public unsafe func Fl_Pack_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Pack>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Pack_resize_callback(self, cb, data)
 }
 
@@ -11931,13 +11961,17 @@ public unsafe func Fl_Scroll_draw_cjbindwrapper(self: CPointer<Fl_Scroll>, cb: c
     return Fl_Scroll_draw(self, cb, data)
 }
 
-foreign func Fl_Scroll_resize_callback(self: CPointer<Fl_Scroll>,
+foreign func Fl_Scroll_resize_callback(
+    self: CPointer<Fl_Scroll>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Scroll_resize_callback_cjbindwrapper(self: CPointer<Fl_Scroll>,
+public unsafe func Fl_Scroll_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Scroll>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Scroll_resize_callback(self, cb, data)
 }
 
@@ -12609,13 +12643,17 @@ public unsafe func Fl_Tabs_draw_cjbindwrapper(self: CPointer<Fl_Tabs>, cb: custo
     return Fl_Tabs_draw(self, cb, data)
 }
 
-foreign func Fl_Tabs_resize_callback(self: CPointer<Fl_Tabs>,
+foreign func Fl_Tabs_resize_callback(
+    self: CPointer<Fl_Tabs>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Tabs_resize_callback_cjbindwrapper(self: CPointer<Fl_Tabs>,
+public unsafe func Fl_Tabs_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Tabs>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Tabs_resize_callback(self, cb, data)
 }
 
@@ -13294,13 +13332,17 @@ public unsafe func Fl_Tile_draw_cjbindwrapper(self: CPointer<Fl_Tile>, cb: custo
     return Fl_Tile_draw(self, cb, data)
 }
 
-foreign func Fl_Tile_resize_callback(self: CPointer<Fl_Tile>,
+foreign func Fl_Tile_resize_callback(
+    self: CPointer<Fl_Tile>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Tile_resize_callback_cjbindwrapper(self: CPointer<Fl_Tile>,
+public unsafe func Fl_Tile_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Tile>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Tile_resize_callback(self, cb, data)
 }
 
@@ -13954,13 +13996,17 @@ public unsafe func Fl_Wizard_draw_cjbindwrapper(self: CPointer<Fl_Wizard>, cb: c
     return Fl_Wizard_draw(self, cb, data)
 }
 
-foreign func Fl_Wizard_resize_callback(self: CPointer<Fl_Wizard>,
+foreign func Fl_Wizard_resize_callback(
+    self: CPointer<Fl_Wizard>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Wizard_resize_callback_cjbindwrapper(self: CPointer<Fl_Wizard>,
+public unsafe func Fl_Wizard_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Wizard>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Wizard_resize_callback(self, cb, data)
 }
 
@@ -14618,13 +14664,17 @@ public unsafe func Fl_Color_Chooser_draw_cjbindwrapper(self: CPointer<Fl_Color_C
     return Fl_Color_Chooser_draw(self, cb, data)
 }
 
-foreign func Fl_Color_Chooser_resize_callback(self: CPointer<Fl_Color_Chooser>,
+foreign func Fl_Color_Chooser_resize_callback(
+    self: CPointer<Fl_Color_Chooser>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Color_Chooser_resize_callback_cjbindwrapper(self: CPointer<Fl_Color_Chooser>,
+public unsafe func Fl_Color_Chooser_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Color_Chooser>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Color_Chooser_resize_callback(self, cb, data)
 }
 
@@ -15009,8 +15059,10 @@ public unsafe func Fl_Color_Chooser_update_child_cjbindwrapper(self: CPointer<Fl
 
 foreign func Fl_Color_Chooser_draw_outside_label(self: CPointer<Fl_Color_Chooser>, w: CPointer<Fl_Widget>): Unit
 
-public unsafe func Fl_Color_Chooser_draw_outside_label_cjbindwrapper(self: CPointer<Fl_Color_Chooser>,
-    w: CPointer<Fl_Widget>): Unit {
+public unsafe func Fl_Color_Chooser_draw_outside_label_cjbindwrapper(
+    self: CPointer<Fl_Color_Chooser>,
+    w: CPointer<Fl_Widget>
+): Unit {
     return Fl_Color_Chooser_draw_outside_label(self, w)
 }
 
@@ -15282,13 +15334,17 @@ public unsafe func Fl_Flex_draw_cjbindwrapper(self: CPointer<Fl_Flex>, cb: custo
     return Fl_Flex_draw(self, cb, data)
 }
 
-foreign func Fl_Flex_resize_callback(self: CPointer<Fl_Flex>,
+foreign func Fl_Flex_resize_callback(
+    self: CPointer<Fl_Flex>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Flex_resize_callback_cjbindwrapper(self: CPointer<Fl_Flex>,
+public unsafe func Fl_Flex_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Flex>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Flex_resize_callback(self, cb, data)
 }
 
@@ -15961,13 +16017,17 @@ public unsafe func Fl_Grid_draw_cjbindwrapper(self: CPointer<Fl_Grid>, cb: custo
     return Fl_Grid_draw(self, cb, data)
 }
 
-foreign func Fl_Grid_resize_callback(self: CPointer<Fl_Grid>,
+foreign func Fl_Grid_resize_callback(
+    self: CPointer<Fl_Grid>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Grid_resize_callback_cjbindwrapper(self: CPointer<Fl_Grid>,
+public unsafe func Fl_Grid_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Grid>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Grid_resize_callback(self, cb, data)
 }
 
@@ -16711,13 +16771,17 @@ public unsafe func Fl_Button_draw_cjbindwrapper(self: CPointer<Fl_Button>, cb: c
     return Fl_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Button_resize_callback(self: CPointer<Fl_Button>,
+foreign func Fl_Button_resize_callback(
+    self: CPointer<Fl_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Button>,
+public unsafe func Fl_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Button_resize_callback(self, cb, data)
 }
 
@@ -17296,13 +17360,17 @@ public unsafe func Fl_Check_Button_draw_cjbindwrapper(self: CPointer<Fl_Check_Bu
     return Fl_Check_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Check_Button_resize_callback(self: CPointer<Fl_Check_Button>,
+foreign func Fl_Check_Button_resize_callback(
+    self: CPointer<Fl_Check_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Check_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Check_Button>,
+public unsafe func Fl_Check_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Check_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Check_Button_resize_callback(self, cb, data)
 }
 
@@ -17894,13 +17962,17 @@ public unsafe func Fl_Radio_Button_draw_cjbindwrapper(self: CPointer<Fl_Radio_Bu
     return Fl_Radio_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Radio_Button_resize_callback(self: CPointer<Fl_Radio_Button>,
+foreign func Fl_Radio_Button_resize_callback(
+    self: CPointer<Fl_Radio_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Radio_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Radio_Button>,
+public unsafe func Fl_Radio_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Radio_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Radio_Button_resize_callback(self, cb, data)
 }
 
@@ -18493,13 +18565,17 @@ public unsafe func Fl_Toggle_Button_draw_cjbindwrapper(self: CPointer<Fl_Toggle_
     return Fl_Toggle_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Toggle_Button_resize_callback(self: CPointer<Fl_Toggle_Button>,
+foreign func Fl_Toggle_Button_resize_callback(
+    self: CPointer<Fl_Toggle_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Toggle_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Toggle_Button>,
+public unsafe func Fl_Toggle_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Toggle_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Toggle_Button_resize_callback(self, cb, data)
 }
 
@@ -19091,13 +19167,17 @@ public unsafe func Fl_Round_Button_draw_cjbindwrapper(self: CPointer<Fl_Round_Bu
     return Fl_Round_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Round_Button_resize_callback(self: CPointer<Fl_Round_Button>,
+foreign func Fl_Round_Button_resize_callback(
+    self: CPointer<Fl_Round_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Round_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Round_Button>,
+public unsafe func Fl_Round_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Round_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Round_Button_resize_callback(self, cb, data)
 }
 
@@ -19578,8 +19658,10 @@ public unsafe func Fl_Radio_Round_Button_label_color_cjbindwrapper(arg1: CPointe
 
 foreign func Fl_Radio_Round_Button_set_label_color(arg1: CPointer<Fl_Radio_Round_Button>, color: UInt32): Unit
 
-public unsafe func Fl_Radio_Round_Button_set_label_color_cjbindwrapper(arg1: CPointer<Fl_Radio_Round_Button>,
-    color: UInt32): Unit {
+public unsafe func Fl_Radio_Round_Button_set_label_color_cjbindwrapper(
+    arg1: CPointer<Fl_Radio_Round_Button>,
+    color: UInt32
+): Unit {
     return Fl_Radio_Round_Button_set_label_color(arg1, color)
 }
 
@@ -19669,8 +19751,10 @@ public unsafe func Fl_Radio_Round_Button_delete_cjbindwrapper(arg1: CPointer<Fl_
 
 foreign func Fl_Radio_Round_Button_set_image(arg1: CPointer<Fl_Radio_Round_Button>, arg2: CPointer<Unit>): Unit
 
-public unsafe func Fl_Radio_Round_Button_set_image_cjbindwrapper(arg1: CPointer<Fl_Radio_Round_Button>,
-    arg2: CPointer<Unit>): Unit {
+public unsafe func Fl_Radio_Round_Button_set_image_cjbindwrapper(
+    arg1: CPointer<Fl_Radio_Round_Button>,
+    arg2: CPointer<Unit>
+): Unit {
     return Fl_Radio_Round_Button_set_image(arg1, arg2)
 }
 
@@ -19696,13 +19780,17 @@ public unsafe func Fl_Radio_Round_Button_draw_cjbindwrapper(self: CPointer<Fl_Ra
     return Fl_Radio_Round_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Radio_Round_Button_resize_callback(self: CPointer<Fl_Radio_Round_Button>,
+foreign func Fl_Radio_Round_Button_resize_callback(
+    self: CPointer<Fl_Radio_Round_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Radio_Round_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Radio_Round_Button>,
+public unsafe func Fl_Radio_Round_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Radio_Round_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Radio_Round_Button_resize_callback(self, cb, data)
 }
 
@@ -19738,8 +19826,10 @@ public unsafe func Fl_Radio_Round_Button_selection_color_cjbindwrapper(arg1: CPo
 
 foreign func Fl_Radio_Round_Button_set_selection_color(arg1: CPointer<Fl_Radio_Round_Button>, color: UInt32): Unit
 
-public unsafe func Fl_Radio_Round_Button_set_selection_color_cjbindwrapper(arg1: CPointer<Fl_Radio_Round_Button>,
-    color: UInt32): Unit {
+public unsafe func Fl_Radio_Round_Button_set_selection_color_cjbindwrapper(
+    arg1: CPointer<Fl_Radio_Round_Button>,
+    color: UInt32
+): Unit {
     return Fl_Radio_Round_Button_set_selection_color(arg1, color)
 }
 
@@ -19751,8 +19841,10 @@ public unsafe func Fl_Radio_Round_Button_do_callback_cjbindwrapper(arg1: CPointe
 
 foreign func Fl_Radio_Round_Button_inside(self: CPointer<Fl_Radio_Round_Button>, arg1: CPointer<Unit>): Int32
 
-public unsafe func Fl_Radio_Round_Button_inside_cjbindwrapper(self: CPointer<Fl_Radio_Round_Button>,
-    arg1: CPointer<Unit>): Int32 {
+public unsafe func Fl_Radio_Round_Button_inside_cjbindwrapper(
+    self: CPointer<Fl_Radio_Round_Button>,
+    arg1: CPointer<Unit>
+): Int32 {
     return Fl_Radio_Round_Button_inside(self, arg1)
 }
 
@@ -19812,8 +19904,10 @@ public unsafe func Fl_Radio_Round_Button_has_visible_focus_cjbindwrapper(self: C
 
 foreign func Fl_Radio_Round_Button_set_user_data(arg1: CPointer<Fl_Radio_Round_Button>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_Radio_Round_Button_set_user_data_cjbindwrapper(arg1: CPointer<Fl_Radio_Round_Button>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_Radio_Round_Button_set_user_data_cjbindwrapper(
+    arg1: CPointer<Fl_Radio_Round_Button>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_Radio_Round_Button_set_user_data(arg1, data)
 }
 
@@ -19831,15 +19925,19 @@ public unsafe func Fl_Radio_Round_Button_handle_data_cjbindwrapper(self: CPointe
 
 foreign func Fl_Radio_Round_Button_set_draw_data(self: CPointer<Fl_Radio_Round_Button>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_Radio_Round_Button_set_draw_data_cjbindwrapper(self: CPointer<Fl_Radio_Round_Button>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_Radio_Round_Button_set_draw_data_cjbindwrapper(
+    self: CPointer<Fl_Radio_Round_Button>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_Radio_Round_Button_set_draw_data(self, data)
 }
 
 foreign func Fl_Radio_Round_Button_set_handle_data(self: CPointer<Fl_Radio_Round_Button>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_Radio_Round_Button_set_handle_data_cjbindwrapper(self: CPointer<Fl_Radio_Round_Button>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_Radio_Round_Button_set_handle_data_cjbindwrapper(
+    self: CPointer<Fl_Radio_Round_Button>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_Radio_Round_Button_set_handle_data(self, data)
 }
 
@@ -19883,8 +19981,10 @@ public unsafe func Fl_Radio_Round_Button_as_group_cjbindwrapper(self: CPointer<F
 
 foreign func Fl_Radio_Round_Button_set_deimage(arg1: CPointer<Fl_Radio_Round_Button>, arg2: CPointer<Unit>): Unit
 
-public unsafe func Fl_Radio_Round_Button_set_deimage_cjbindwrapper(arg1: CPointer<Fl_Radio_Round_Button>,
-    arg2: CPointer<Unit>): Unit {
+public unsafe func Fl_Radio_Round_Button_set_deimage_cjbindwrapper(
+    arg1: CPointer<Fl_Radio_Round_Button>,
+    arg2: CPointer<Unit>
+): Unit {
     return Fl_Radio_Round_Button_set_deimage(arg1, arg2)
 }
 
@@ -19990,8 +20090,10 @@ public unsafe func Fl_Radio_Round_Button_shortcut_cjbindwrapper(self: CPointer<F
 
 foreign func Fl_Radio_Round_Button_set_shortcut(self: CPointer<Fl_Radio_Round_Button>, shortcut: Int32): Unit
 
-public unsafe func Fl_Radio_Round_Button_set_shortcut_cjbindwrapper(self: CPointer<Fl_Radio_Round_Button>,
-    shortcut: Int32): Unit {
+public unsafe func Fl_Radio_Round_Button_set_shortcut_cjbindwrapper(
+    self: CPointer<Fl_Radio_Round_Button>,
+    shortcut: Int32
+): Unit {
     return Fl_Radio_Round_Button_set_shortcut(self, shortcut)
 }
 
@@ -20191,8 +20293,10 @@ public unsafe func Fl_Radio_Light_Button_label_color_cjbindwrapper(arg1: CPointe
 
 foreign func Fl_Radio_Light_Button_set_label_color(arg1: CPointer<Fl_Radio_Light_Button>, color: UInt32): Unit
 
-public unsafe func Fl_Radio_Light_Button_set_label_color_cjbindwrapper(arg1: CPointer<Fl_Radio_Light_Button>,
-    color: UInt32): Unit {
+public unsafe func Fl_Radio_Light_Button_set_label_color_cjbindwrapper(
+    arg1: CPointer<Fl_Radio_Light_Button>,
+    color: UInt32
+): Unit {
     return Fl_Radio_Light_Button_set_label_color(arg1, color)
 }
 
@@ -20282,8 +20386,10 @@ public unsafe func Fl_Radio_Light_Button_delete_cjbindwrapper(arg1: CPointer<Fl_
 
 foreign func Fl_Radio_Light_Button_set_image(arg1: CPointer<Fl_Radio_Light_Button>, arg2: CPointer<Unit>): Unit
 
-public unsafe func Fl_Radio_Light_Button_set_image_cjbindwrapper(arg1: CPointer<Fl_Radio_Light_Button>,
-    arg2: CPointer<Unit>): Unit {
+public unsafe func Fl_Radio_Light_Button_set_image_cjbindwrapper(
+    arg1: CPointer<Fl_Radio_Light_Button>,
+    arg2: CPointer<Unit>
+): Unit {
     return Fl_Radio_Light_Button_set_image(arg1, arg2)
 }
 
@@ -20309,13 +20415,17 @@ public unsafe func Fl_Radio_Light_Button_draw_cjbindwrapper(self: CPointer<Fl_Ra
     return Fl_Radio_Light_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Radio_Light_Button_resize_callback(self: CPointer<Fl_Radio_Light_Button>,
+foreign func Fl_Radio_Light_Button_resize_callback(
+    self: CPointer<Fl_Radio_Light_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Radio_Light_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Radio_Light_Button>,
+public unsafe func Fl_Radio_Light_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Radio_Light_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Radio_Light_Button_resize_callback(self, cb, data)
 }
 
@@ -20351,8 +20461,10 @@ public unsafe func Fl_Radio_Light_Button_selection_color_cjbindwrapper(arg1: CPo
 
 foreign func Fl_Radio_Light_Button_set_selection_color(arg1: CPointer<Fl_Radio_Light_Button>, color: UInt32): Unit
 
-public unsafe func Fl_Radio_Light_Button_set_selection_color_cjbindwrapper(arg1: CPointer<Fl_Radio_Light_Button>,
-    color: UInt32): Unit {
+public unsafe func Fl_Radio_Light_Button_set_selection_color_cjbindwrapper(
+    arg1: CPointer<Fl_Radio_Light_Button>,
+    color: UInt32
+): Unit {
     return Fl_Radio_Light_Button_set_selection_color(arg1, color)
 }
 
@@ -20364,8 +20476,10 @@ public unsafe func Fl_Radio_Light_Button_do_callback_cjbindwrapper(arg1: CPointe
 
 foreign func Fl_Radio_Light_Button_inside(self: CPointer<Fl_Radio_Light_Button>, arg1: CPointer<Unit>): Int32
 
-public unsafe func Fl_Radio_Light_Button_inside_cjbindwrapper(self: CPointer<Fl_Radio_Light_Button>,
-    arg1: CPointer<Unit>): Int32 {
+public unsafe func Fl_Radio_Light_Button_inside_cjbindwrapper(
+    self: CPointer<Fl_Radio_Light_Button>,
+    arg1: CPointer<Unit>
+): Int32 {
     return Fl_Radio_Light_Button_inside(self, arg1)
 }
 
@@ -20425,8 +20539,10 @@ public unsafe func Fl_Radio_Light_Button_has_visible_focus_cjbindwrapper(self: C
 
 foreign func Fl_Radio_Light_Button_set_user_data(arg1: CPointer<Fl_Radio_Light_Button>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_Radio_Light_Button_set_user_data_cjbindwrapper(arg1: CPointer<Fl_Radio_Light_Button>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_Radio_Light_Button_set_user_data_cjbindwrapper(
+    arg1: CPointer<Fl_Radio_Light_Button>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_Radio_Light_Button_set_user_data(arg1, data)
 }
 
@@ -20444,15 +20560,19 @@ public unsafe func Fl_Radio_Light_Button_handle_data_cjbindwrapper(self: CPointe
 
 foreign func Fl_Radio_Light_Button_set_draw_data(self: CPointer<Fl_Radio_Light_Button>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_Radio_Light_Button_set_draw_data_cjbindwrapper(self: CPointer<Fl_Radio_Light_Button>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_Radio_Light_Button_set_draw_data_cjbindwrapper(
+    self: CPointer<Fl_Radio_Light_Button>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_Radio_Light_Button_set_draw_data(self, data)
 }
 
 foreign func Fl_Radio_Light_Button_set_handle_data(self: CPointer<Fl_Radio_Light_Button>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_Radio_Light_Button_set_handle_data_cjbindwrapper(self: CPointer<Fl_Radio_Light_Button>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_Radio_Light_Button_set_handle_data_cjbindwrapper(
+    self: CPointer<Fl_Radio_Light_Button>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_Radio_Light_Button_set_handle_data(self, data)
 }
 
@@ -20496,8 +20616,10 @@ public unsafe func Fl_Radio_Light_Button_as_group_cjbindwrapper(self: CPointer<F
 
 foreign func Fl_Radio_Light_Button_set_deimage(arg1: CPointer<Fl_Radio_Light_Button>, arg2: CPointer<Unit>): Unit
 
-public unsafe func Fl_Radio_Light_Button_set_deimage_cjbindwrapper(arg1: CPointer<Fl_Radio_Light_Button>,
-    arg2: CPointer<Unit>): Unit {
+public unsafe func Fl_Radio_Light_Button_set_deimage_cjbindwrapper(
+    arg1: CPointer<Fl_Radio_Light_Button>,
+    arg2: CPointer<Unit>
+): Unit {
     return Fl_Radio_Light_Button_set_deimage(arg1, arg2)
 }
 
@@ -20603,8 +20725,10 @@ public unsafe func Fl_Radio_Light_Button_shortcut_cjbindwrapper(self: CPointer<F
 
 foreign func Fl_Radio_Light_Button_set_shortcut(self: CPointer<Fl_Radio_Light_Button>, shortcut: Int32): Unit
 
-public unsafe func Fl_Radio_Light_Button_set_shortcut_cjbindwrapper(self: CPointer<Fl_Radio_Light_Button>,
-    shortcut: Int32): Unit {
+public unsafe func Fl_Radio_Light_Button_set_shortcut_cjbindwrapper(
+    self: CPointer<Fl_Radio_Light_Button>,
+    shortcut: Int32
+): Unit {
     return Fl_Radio_Light_Button_set_shortcut(self, shortcut)
 }
 
@@ -20915,13 +21039,17 @@ public unsafe func Fl_Light_Button_draw_cjbindwrapper(self: CPointer<Fl_Light_Bu
     return Fl_Light_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Light_Button_resize_callback(self: CPointer<Fl_Light_Button>,
+foreign func Fl_Light_Button_resize_callback(
+    self: CPointer<Fl_Light_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Light_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Light_Button>,
+public unsafe func Fl_Light_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Light_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Light_Button_resize_callback(self, cb, data)
 }
 
@@ -21514,13 +21642,17 @@ public unsafe func Fl_Repeat_Button_draw_cjbindwrapper(self: CPointer<Fl_Repeat_
     return Fl_Repeat_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Repeat_Button_resize_callback(self: CPointer<Fl_Repeat_Button>,
+foreign func Fl_Repeat_Button_resize_callback(
+    self: CPointer<Fl_Repeat_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Repeat_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Repeat_Button>,
+public unsafe func Fl_Repeat_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Repeat_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Repeat_Button_resize_callback(self, cb, data)
 }
 
@@ -22101,13 +22233,17 @@ public unsafe func Fl_Return_Button_draw_cjbindwrapper(self: CPointer<Fl_Return_
     return Fl_Return_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Return_Button_resize_callback(self: CPointer<Fl_Return_Button>,
+foreign func Fl_Return_Button_resize_callback(
+    self: CPointer<Fl_Return_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Return_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Return_Button>,
+public unsafe func Fl_Return_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Return_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Return_Button_resize_callback(self, cb, data)
 }
 
@@ -22690,13 +22826,17 @@ public unsafe func Fl_Shortcut_Button_draw_cjbindwrapper(self: CPointer<Fl_Short
     return Fl_Shortcut_Button_draw(self, cb, data)
 }
 
-foreign func Fl_Shortcut_Button_resize_callback(self: CPointer<Fl_Shortcut_Button>,
+foreign func Fl_Shortcut_Button_resize_callback(
+    self: CPointer<Fl_Shortcut_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit
+    data: CPointer<Unit>
+): Unit
 
-public unsafe func Fl_Shortcut_Button_resize_callback_cjbindwrapper(self: CPointer<Fl_Shortcut_Button>,
+public unsafe func Fl_Shortcut_Button_resize_callback_cjbindwrapper(
+    self: CPointer<Fl_Shortcut_Button>,
     cb: CFunc<(arg1: CPointer<Fl_Widget>, x: Int32, y: Int32, w: Int32, h: Int32, arg2: CPointer<Unit>) -> Unit>,
-    data: CPointer<Unit>): Unit {
+    data: CPointer<Unit>
+): Unit {
     return Fl_Shortcut_Button_resize_callback(self, cb, data)
 }
 
@@ -22732,8 +22872,10 @@ public unsafe func Fl_Shortcut_Button_selection_color_cjbindwrapper(arg1: CPoint
 
 foreign func Fl_Shortcut_Button_set_selection_color(arg1: CPointer<Fl_Shortcut_Button>, color: UInt32): Unit
 
-public unsafe func Fl_Shortcut_Button_set_selection_color_cjbindwrapper(arg1: CPointer<Fl_Shortcut_Button>,
-    color: UInt32): Unit {
+public unsafe func Fl_Shortcut_Button_set_selection_color_cjbindwrapper(
+    arg1: CPointer<Fl_Shortcut_Button>,
+    color: UInt32
+): Unit {
     return Fl_Shortcut_Button_set_selection_color(arg1, color)
 }
 
@@ -22805,8 +22947,10 @@ public unsafe func Fl_Shortcut_Button_has_visible_focus_cjbindwrapper(self: CPoi
 
 foreign func Fl_Shortcut_Button_set_user_data(arg1: CPointer<Fl_Shortcut_Button>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_Shortcut_Button_set_user_data_cjbindwrapper(arg1: CPointer<Fl_Shortcut_Button>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_Shortcut_Button_set_user_data_cjbindwrapper(
+    arg1: CPointer<Fl_Shortcut_Button>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_Shortcut_Button_set_user_data(arg1, data)
 }
 
@@ -22824,15 +22968,19 @@ public unsafe func Fl_Shortcut_Button_handle_data_cjbindwrapper(self: CPointer<F
 
 foreign func Fl_Shortcut_Button_set_draw_data(self: CPointer<Fl_Shortcut_Button>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_Shortcut_Button_set_draw_data_cjbindwrapper(self: CPointer<Fl_Shortcut_Button>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_Shortcut_Button_set_draw_data_cjbindwrapper(
+    self: CPointer<Fl_Shortcut_Button>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_Shortcut_Button_set_draw_data(self, data)
 }
 
 foreign func Fl_Shortcut_Button_set_handle_data(self: CPointer<Fl_Shortcut_Button>, data: CPointer<Unit>): Unit
 
-public unsafe func Fl_Shortcut_Button_set_handle_data_cjbindwrapper(self: CPointer<Fl_Shortcut_Button>,
-    data: CPointer<Unit>): Unit {
+public unsafe func Fl_Shortcut_Button_set_handle_data_cjbindwrapper(
+    self: CPointer<Fl_Shortcut_Button>,
+    data: CPointer<Unit>
+): Unit {
     return Fl_Shortcut_Button_set_handle_data(self, data)
 }
 

@@ -1,13 +1,13 @@
 package cjfltk
 
 import cjfltk.c as ffi
-// import logger
 import std.env.getStdOut
-import cjfltk.widget.{Widget, CPtrToObj, Event, Mouse}
-import std.core.LibC
-
-// @When[debug]
-// protected let log = logger.SimpleLogger(getStdOut())
+public import cjfltk.widget.{Widget, prelude.WidgetExt, prelude.WidgetBase}
+public import cjfltk.widget.{Group, Pack, prelude.GroupExt}
+public import cjfltk.widget.{MenuWindow, Window, DoubleWindow, SingleWindow}
+public import cjfltk.widget.{Input, IntInput, FloatInput, prelude.InputExt}
+public import cjfltk.widget.{Frame}
+public import cjfltk.e.CallbackTrigger
 
 public enum Scheme <: ToString {
     | None
@@ -52,20 +52,20 @@ public class Fl {
     }
 
     /** 鼠标下方控件 */
-    public mut static prop belowMouse: Widget {
-        get() {
-            let ptr: CPointer<ffi.Fl_Widget> = unsafe {
-                ffi.Fl_belowmouse_cjbindwrapper()
-            }
-            ptr.asObj
-        }
-        set(value) {
-            let p = value.asWidgetPtr()
-            unsafe {
-                ffi.Fl_set_belowmouse_cjbindwrapper(p)
-            }
-        }
-    }
+    // public mut static prop belowMouse: Widget {
+    //     get() {
+    //         let ptr: CPointer<ffi.Fl_Widget> = unsafe {
+    //             ffi.Fl_belowmouse_cjbindwrapper()
+    //         }
+    //         ptr.asObj
+    //     }
+    //     set(value) {
+    //         let p = value.asWidgetPtr()
+    //         unsafe {
+    //             ffi.Fl_set_belowmouse_cjbindwrapper(p)
+    //         }
+    //     }
+    // }
 
     @When[os == "Linux"]
     /** 禁用 wayland 支持 */
@@ -91,13 +91,19 @@ public class Fl {
         }
     }
 
-    public static prop event: Event {
-        get() {
-            Event.fromValue(unsafe {
-                ffi.Fl_event_cjbindwrapper()
-            })
+    public static func registerImages() {
+        unsafe {
+            ffi.Fl_register_images_cjbindwrapper()
         }
     }
+
+    // public static prop event: Event {
+    //     get() {
+    //         Event.fromValue(unsafe {
+    //             ffi.Fl_event_cjbindwrapper()
+    //         })
+    //     }
+    // }
 
     public static prop eventAlt: Bool {
         get() {
@@ -107,13 +113,13 @@ public class Fl {
         }
     }
 
-    public static prop eventButton: Mouse {
-        get() {
-            Mouse.fromValue(unsafe {
-                ffi.Fl_event_button_cjbindwrapper()
-            })
-        }
-    }
+    // public static prop eventButton: Mouse {
+    //     get() {
+    //         Mouse.fromValue(unsafe {
+    //             ffi.Fl_event_button_cjbindwrapper()
+    //         })
+    //     }
+    // }
 
     public static prop clicks: Int {
         get() {
@@ -193,22 +199,22 @@ public class Fl {
         }
     }
 
-    public static prop focus: Widget {
-        get() {
-            unsafe {
-                ffi.Fl_focus_cjbindwrapper().asObj
-            }
-        }
-    }
+    // public static prop focus: Widget {
+    //     get() {
+    //         unsafe {
+    //             ffi.Fl_focus_cjbindwrapper().asObj
+    //         }
+    //     }
+    // }
 
-    public static func setScheme(s:Scheme){
-        unsafe{
-            var result:Int32 = 0
-            try(s = LibC.mallocCString(s.toString()).asResource()){
+    public static func setScheme(s: Scheme) {
+        unsafe {
+            var result: Int32 = 0
+            try (s = LibC.mallocCString(s.toString()).asResource()) {
                 result = ffi.Fl_set_scheme_cjbindwrapper(s.value)
             }
-            match (result){
-                case 0 => match (s){
+            match (result) {
+                case 0 => match (s) {
                     case Scheme.None | Scheme.Base => true
                     case _ => false
                 }
@@ -217,14 +223,14 @@ public class Fl {
         }
     }
 
-    public static func wait(){
-        unsafe{
+    public static func wait() {
+        unsafe {
             ffi.Fl_wait_cjbindwrapper() as Int
         }.getOrThrow()
     }
 
-    public static func wait(i:Float64){
-        unsafe{
+    public static func wait(i: Float64) {
+        unsafe {
             ffi.Fl_wait_for_cjbindwrapper(i)
         }
     }
