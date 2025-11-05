@@ -1,5 +1,7 @@
 # CJFltk
 基于 fltk 的跨平台轻量图形化框架。
+
+[使用指南](https://gitcode.com/Cangjie-SIG/cjfltk/discussions/1)
 ## 示例
 见 `src/example/` 。
 
