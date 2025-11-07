@@ -1,7 +1,7 @@
 [dependencies]
 
 [package]
-  cjc-version = "0.60.5"
+  cjc-version = "1.0.3"
   compile-option = "--debug-macro --warn-off=unused -Os"
   description = "nothing here"
   # link-option = "-L./build/fltk/lib/ -L./build/  -copy-dt-needed-entries -lcfltk2 -lfltk -lfltk_gl -lX11 -lxcb -lfontconfig -lXft -lXrender -lXcursor -lfltk_images -lfltk_gl -ljpeg -lz -lXinerama -lGL -lGLU -lfltk_forms -lcairo -lpango-1.0 -lpangocairo-1.0 -ldbus-1 -ldecor-0 -lwayland-client -lwayland-cursor -lxkbcommon -lxkbregistry"
