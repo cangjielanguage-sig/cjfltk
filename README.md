@@ -13,8 +13,13 @@
 
 [温度单位转换](https://gitcode.com/Cangjie-SIG/locale_config/discussions/1)
 ## 使用说明
-> [!WARNING]
-> 由于内存问题，目前暂无法在 Linux Wayland 环境下正常运行，其余平台待测试。
+> [!NOTE]
+> 仓颉运行时默认配置会导致栈溢出，可通过设置环境变量 `cjStackSize=1GB` 解决。
+> 
+> 参见： https://docs.cangjie-lang.cn/docs/1.0.4/user_manual/source_zh_cn/Appendix/runtime_env.html#cjstacksize
+
+> [!NOTE]
+> 仓颉运行时自带的 `libpcre-2` 可能较老，导致无法编译/运行。
 
 ## 文档
 正在开发阶段，暂不专门提供文档，建议参考代码内文档注释、示例及 [Fltk Document](https://www.fltk.org/doc-1.4/index.html) 。
